@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wahrscheinlichkeit: Aufgaben mit Experimenten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#14222b;--mut:#4b5d66;--teal:#0f6e6a;--red:#d62839;--line:#c9d8d4;--tint:#dcebe7;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a1f;--card:#17262d;--ink:#e8f0ee;--mut:#9db1b8;--teal:#4fc1b8;--red:#ff6b78;--line:#2c4048;--tint:#1f3a3d}}
+body::before{content:"";display:block;height:10px;background:linear-gradient(90deg,#e63946,#f77f00,#fcbf49,#80b918,#2a9d8f,#1d7fb8,#7b5ea7)}
+#s1{--acc:#d62839;--onacc:#fff}#s2{--acc:#c25100;--onacc:#fff}#s3{--acc:#2b7a3d;--onacc:#fff}#s4{--acc:#1b6ca8;--onacc:#fff}#s5{--acc:#7b3fb0;--onacc:#fff}
+@media(prefers-color-scheme:dark){#s1{--acc:#ff6b78;--onacc:#0f1a1f}#s2{--acc:#ffa05a;--onacc:#0f1a1f}#s3{--acc:#6fd78a;--onacc:#0f1a1f}#s4{--acc:#66b9f2;--onacc:#0f1a1f}#s5{--acc:#c9a2ff;--onacc:#0f1a1f}}
+nav a{border-bottom:4px solid transparent}
+nav a:nth-of-type(1){border-color:#e63946}nav a:nth-of-type(2){border-color:#f77f00}nav a:nth-of-type(3){border-color:#80b918}nav a:nth-of-type(4){border-color:#1d7fb8}nav a:nth-of-type(5){border-color:#7b5ea7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+body.pres{--fs:23px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);font-weight:800}
+h2{font-size:1.8rem;font-weight:800;color:var(--acc,var(--teal));padding-bottom:.25rem;border-bottom:5px solid var(--acc,var(--teal));display:inline-block}
+h3{font-size:1.1rem;font-weight:600;margin-top:1.3em}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--line);display:flex;gap:.25rem;overflow-x:auto;padding:.4rem .75rem;align-items:center}
+nav a{color:var(--ink);text-decoration:none;padding:.35rem .7rem;border-radius:6px;white-space:nowrap;font-size:.9rem}
+nav a:hover{background:var(--tint)}
+nav button{margin-left:auto;white-space:nowrap}
+header{max-width:1000px;margin:0 auto;padding:2.5rem 1.25rem 1rem}
+header p{color:var(--mut);max-width:60ch}
+.dice{display:flex;gap:.5rem;margin-bottom:1.2rem}
+.dice span{width:44px;height:44px;border-radius:10px;background:var(--card);border:2px solid var(--ink);display:grid;place-items:center;font:800 1.2rem "Bricolage Grotesque",sans-serif}
+.dice span{color:#fff;border:0}.dice span:nth-child(1){background:#e63946}.dice span:nth-child(2){background:#f77f00}.dice span:nth-child(3){background:#c99700}.dice span:nth-child(4){background:#4f9a0f}.dice span:nth-child(5){background:#1d7fb8}.dice span:nth-child(6){background:#7b5ea7}
+main{max-width:1000px;margin:0 auto;padding:0 1.25rem 4rem}
+section{padding:1.8rem 0;border-top:2px solid var(--line)}
+.box{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:1rem 1.25rem;margin:.8rem 0}
+.task{background:var(--card);border:2px solid var(--ink);border-left:12px solid var(--acc,var(--ink));border-radius:10px;padding:1rem 1.25rem;margin:1rem 0}
+.task p{margin:.3em 0}
+.task b.t{color:var(--acc,var(--red))}
+details{margin-top:.6rem}
+summary{cursor:pointer;font-weight:700;color:var(--acc,var(--teal));padding:.3rem 0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sol{background:var(--tint);border-left:6px solid var(--acc,var(--teal));border-radius:8px;padding:.6rem 1rem;margin-top:.4rem}
+.sol p{margin:.3em 0}
+button,select{font:700 .95rem "Atkinson Hyperlegible",sans-serif;background:var(--acc,var(--teal));color:var(--onacc,#fff);border:0;border-radius:8px;padding:.5rem .9rem;cursor:pointer}
+button.alt{background:var(--tint);color:var(--ink);border:2px solid var(--line)}
+select{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}
+.lab{font-weight:700;min-width:1.6rem}
+.face{width:46px;height:46px;font:800 1.2rem "Bricolage Grotesque",sans-serif;background:var(--card);color:var(--ink);border:2px solid var(--line);padding:0}
+.face[aria-pressed=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem;margin-top:.8rem}
+.out div,.stats div{background:var(--tint);border-radius:8px;padding:.4rem .8rem}
+.out small,.stats small{display:block;color:var(--mut)}
+.stats{display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0}
+.stats div{min-width:7rem}.stats b{font-size:1.3rem;display:block}
+.big{font:800 3rem "Bricolage Grotesque",sans-serif;min-width:70px;height:70px;border:3px solid var(--ink);border-radius:14px;display:grid;place-items:center;background:var(--card);padding:0 .5rem}
+.log{color:var(--mut);word-break:break-word}
+canvas{width:100%;height:190px;background:var(--card);border:2px solid var(--line);border-radius:8px;display:block}
+textarea{width:100%;font:inherit;border:2px solid var(--line);border-radius:8px;padding:.5rem;background:var(--card);color:var(--ink)}
+.wheelbox{position:relative;width:150px;height:158px;padding-top:8px}
+.wheel{width:150px;height:150px;transition:transform 2.4s cubic-bezier(.15,.7,.2,1)}
+.wheel svg{width:100%;height:100%;display:block}
+.w0{fill:#e63946}.w1{fill:#f77f00}.w2{fill:#fcbf49}.w3{fill:#80b918}.w4{fill:#2a9d8f}.w5{fill:#1d7fb8}.w6{fill:#7b5ea7}.w7{fill:#d6409f}
+.wheel text{font:800 24px "Bricolage Grotesque",sans-serif;fill:#fff;stroke:#14222b;stroke-width:4px;paint-order:stroke}
+.ptr{position:absolute;left:67px;top:0;z-index:2;border:8px solid transparent;border-top:16px solid var(--red);border-bottom:0}
+@keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-60px)}}
+@media(prefers-reduced-motion:reduce){.die.roll,.coinwrap.hop{animation:none}.coin,.wheel{transition:none}}
+figure.ph{margin:.6rem 0 1rem;max-width:480px}
+.ph img{width:100%;height:230px;object-fit:cover;border-radius:14px;border:4px solid var(--acc,var(--ink));display:block;background:var(--tint)}
+.ph figcaption{font-size:.8rem;color:var(--mut);margin-top:.3rem}
+.ph.miss{display:none}.photos{display:flex;gap:1rem;flex-wrap:wrap}.photos .ph{flex:1 1 260px}
+.tag{font-weight:700;color:var(--mut);font-size:.9rem}
+footer{text-align:center;color:var(--mut);padding:2rem 1rem;font-size:.85rem}
+@media print{nav,button,.live{display:none}details{display:block}details>*{display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.dscene{width:120px;height:132px;perspective:520px;position:relative}
+.dhop{width:84px;height:84px;margin:18px auto 0;transform-style:preserve-3d}
+.dhop.hop,.coinwrap.hop{animation:hop 1s ease-out}
+.dtilt{width:84px;height:84px;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-30deg)}
+.cube{width:84px;height:84px;position:relative;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.7,.25,1)}
+.df{position:absolute;inset:0;border-radius:13px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:3px;padding:14px;background:radial-gradient(circle at 30% 25%,#ff5a5f,#c1121f 78%);box-shadow:inset 0 0 14px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.18);backface-visibility:hidden}
+.df span{border-radius:50%}.df span.on{background:radial-gradient(circle at 35% 30%,#fff,#e6e6e6 60%,#b5b5b5);box-shadow:inset 0 -1px 3px rgba(0,0,0,.35)}
+.dsh{position:absolute;bottom:4px;left:50%;width:76px;height:12px;margin-left:-38px;border-radius:50%;background:rgba(0,0,0,.3);filter:blur(4px)}
+.coinwrap{width:104px;height:104px;perspective:700px;padding-top:6px}
+.ctilt{width:90px;height:90px;margin:0 auto;transform-style:preserve-3d;transform:rotateY(-28deg) rotateX(-8deg)}
+.coin{width:90px;height:90px;position:relative;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.6,.3,1)}
+.ce{position:absolute;inset:0;border-radius:50%;background:linear-gradient(90deg,#7a4e00,#e0a800 50%,#7a4e00)}
+.cf{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font:800 1.2rem "Bricolage Grotesque",sans-serif;color:#5a3b00;text-shadow:0 1px 0 rgba(255,255,255,.6);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:conic-gradient(from 20deg,#f9e27d,#d9a006,#fff1a8,#c58a00,#f9e27d);box-shadow:inset 0 0 0 4px #b98200,inset 0 0 0 7px rgba(255,240,170,.7),inset 0 -8px 16px rgba(120,70,0,.4)}
+.cf.z{transform:translateZ(6px)}.cf.k{transform:rotateX(180deg) translateZ(6px)}
+@media(prefers-reduced-motion:reduce){.cube,.coin{transition:none}.dhop.hop,.coinwrap.hop{animation:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Abschnitte">
+<a href="#s1">Begriffe</a><a href="#s2">Häufigkeit</a><a href="#s3">Verknüpfung</a><a href="#s4">Datenreihen</a><a href="#s5">Laplace</a>
+<button id="pm" type="button" class="alt" aria-pressed="false">Präsentationsmodus</button>
+</nav>
+<header>
+<div class="dice" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+<h1>Wahrscheinlichkeit: Aufgaben mit Experimenten</h1>
+<p>Zu jedem Thema gibt es ein kleines Experiment zum Ausprobieren und drei Aufgaben, die darauf aufbauen. Die Lösung klappt man erst nach dem Rechnen auf.</p>
+</header>
+<main>
+
+<section id="s1">
+<h2>1. Zufallsexperiment und Begriffe</h2>
+<figure class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/6sided_dice.jpg?width=900" alt="Vier bunte sechsseitige Würfel, alle sechs Augenzahlen sichtbar" loading="lazy" onerror="this.parentNode.classList.add('miss')"><figcaption>Würfel: Ω = {1, …, 6}. Foto: Diacritica, Wikimedia Commons, CC BY-SA 3.0</figcaption></figure>
+<div class="box live"><b>Experiment:</b> Würfel und Glücksrad
+<div class="row"><button type="button" id="w6">Würfel werfen</button><button type="button" id="w8">Glücksrad (1–8) drehen</button><button type="button" class="alt" id="wc">Leeren</button></div>
+<div class="row" style="gap:1.5rem"><div class="dscene" id="die" role="img" aria-label="Würfel"><div class="dhop" id="dhop"><div class="dtilt"><div class="cube" id="cube"></div></div></div><div class="dsh"></div></div>
+<div class="wheelbox"><div class="ptr"></div><div class="wheel" id="whw"><svg id="wh" viewBox="0 0 200 200" role="img" aria-label="Glücksrad mit den Feldern 1 bis 8"><circle cx="100" cy="100" r="97" fill="none" style="stroke:var(--ink);stroke-width:5"/></svg></div></div>
+<div class="log" id="wl" aria-live="polite">Noch kein Wurf.</div></div></div>
+<div class="task"><p><b class="t">Aufgabe 1.1</b> Welche Vorgänge sind Zufallsversuche? (a) Würfeln (b) Wasser auf 100 °C erhitzen und beobachten, ob es kocht (c) Ziehen der Lottozahlen (d) das Glücksrad drehen</p>
+<details><summary>Lösung</summary><div class="sol"><p>(a), (c) und (d) sind Zufallsversuche. Bei (b) lässt sich das Ergebnis vorhersagen.</p></div></details></div>
+<div class="task"><p><b class="t">Aufgabe 1.2</b> Das Glücksrad hat 8 gleich große Felder. Gib die Ergebnismenge Ω an, dazu das Ereignis E = „durch 3 teilbar“ und sein Gegenereignis.</p>
+<details><summary>Lösung</summary><div class="sol"><p>Ω = {1, 2, 3, 4, 5, 6, 7, 8}</p><p>E = {3, 6}, Gegenereignis Ē = {1, 2, 4, 5, 7, 8}</p></div></details></div>
+<div class="task"><p><b class="t">Aufgabe 1.3</b> Beim Würfel: Wie heißt das Ereignis {5}? Wie heißt „Augenzahl kleiner als 7“? Wie heißt „Augenzahl 7“? Gib jeweils die Wahrscheinlichkeit an.</p>
+<details><summary>Lösung</summary><div class="sol"><p>{5} ist ein Elementarereignis, P = 1/6.</p><p>„Kleiner als 7“ ist das sichere Ereignis (ganz Ω), P = 1.</p><p>„Augenzahl 7“ ist das unmögliche Ereignis { }, P = 0.</p></div></details></div>
+</section>
+
+<section id="s2">
+<h2>2. Häufigkeit und Wahrscheinlichkeit</h2>
+<figure class="ph"><img src="bilder/muenze.jpg" alt="Münze beim Münzwurf" loading="lazy" onerror="this.parentNode.classList.add('miss')"><figcaption>Münzwurf: Kopf oder Zahl</figcaption></figure>
+<div class="box live"><b>Experiment:</b> Münzwurf-Simulator
+<div class="row"><button type="button" data-n="1">1× werfen</button><button type="button" data-n="10">10×</button><button type="button" data-n="100">100×</button><button type="button" data-n="1000">1000×</button><button type="button" class="alt" id="mr">Zurücksetzen</button></div>
+<div class="row" style="gap:1.2rem"><div class="coinwrap" id="coinw"><div class="ctilt"><div class="coin" id="coin"><div class="cf z">Zahl</div><div class="cf k">Kopf</div></div></div></div><div class="log" id="ml" aria-live="polite"></div></div>
+<div class="stats" aria-live="polite"><div><small>Würfe n</small><b id="mn">0</b></div><div><small>Zahl (absolut)</small><b id="ma">0</b></div><div><small>Zahl (relativ)</small><b id="mq">–</b></div></div>
+<canvas id="cv" width="900" height="190" role="img" aria-label="Relative Häufigkeit von Zahl über der Anzahl der Würfe, nähert sich 0,5"></canvas>
+<p style="color:var(--mut);font-size:.9rem;margin:.4rem 0 0">Gestrichelt: 0,5. Nach wenigen Würfen springt die Linie, nach vielen ruht sie nahe daran.</p></div>
+<div class="task"><p><b class="t">Aufgabe 2.1</b> Wirf im Simulator 10-mal, dann insgesamt 100-mal und 1000-mal. Notiere jeweils die relative Häufigkeit von „Zahl“. Was fällt dir auf?</p>
+<details><summary>Lösung</summary><div class="sol"><p>Bei 10 Würfen weicht der Wert oft deutlich von 0,5 ab. Je mehr Würfe, desto näher liegt er an 0,5. Das ist das Gesetz der großen Zahlen: Die relative Häufigkeit stabilisiert sich um die Wahrscheinlichkeit P(Zahl) = 0,5.</p></div></details></div>
+<div class="task"><p><b class="t">Aufgabe 2.2</b> Bei einem Lauf zeigt der Simulator 80 Würfe mit 46-mal „Zahl“. Gib absolute und relative Häufigkeit an (auch in Prozent).</p>
+<details><summary>Lösung</summary><div class="sol"><p>Absolut: 46. Relativ: 46/80 = 0,575 = 57,5 %.</p></div></details></div>
+<div class="task"><p><b class="t">Aufgabe 2.3</b> Ein Ereignis hat die Wahrscheinlichkeit 0,35. Wie groß ist die des Gegenereignisses? Beim Münzwurf: Wie wahrscheinlich ist „Kopf“, wenn P(Zahl) = 0,5?</p>
+<details><summary>Lösung</summary><div class="sol"><p>P(Ē) = 1 − 0,35 = 0,65 = 65 %.</p><p>Kopf ist das Gegenereignis von Zahl: P(Kopf) = 1 − 0,5 = 0,5.</p></div></details></div>
+</section>
+
+<section id="s3">
+<h2>3. Verknüpfung von Ereignissen</h2>
+<figure class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/W%C3%BCrfel,_gemischt_--_2021_--_5577.jpg?width=900" alt="Viele bunte Würfel durcheinander" loading="lazy" onerror="this.parentNode.classList.add('miss')"><figcaption>Würfel zum Verknüpfen von Ereignissen. Foto: Dietmar Rabich, Wikimedia Commons, CC BY-SA 4.0</figcaption></figure>
+<div class="box live"><b>Experiment:</b> Ereignis-Baukasten (Würfel). Tippe die Augenzahlen an, die zu A bzw. B gehören.
+<div class="row"><span class="lab">A</span><span id="fa" class="row" style="margin:0"></span></div>
+<div class="row"><span class="lab">B</span><span id="fb" class="row" style="margin:0"></span></div>
+<div class="row"><button type="button" class="alt" id="pc">Leeren</button></div>
+<details><summary>Ergebnisse zur Kontrolle anzeigen</summary><div class="out" id="eo" aria-live="polite"></div></details></div>
+<div class="task"><p><b class="t">Aufgabe 3.1</b> Beim Würfel sei A = „gerade Zahl“ und B = „größer als 3“. Gib A, B, A ∩ B, A ∪ B und A \ B an. Kontrolliere im Baukasten.</p>
+<details><summary>Lösung</summary><div class="sol"><p>A = {2, 4, 6}, B = {4, 5, 6}</p><p>A ∩ B = {4, 6}, A ∪ B = {2, 4, 5, 6}, A \ B = {2}</p></div></details></div>
+<div class="task"><p><b class="t">Aufgabe 3.2</b> Beim Würfel sei A = „Primzahl“ und B = „ungerade“. Bestimme P(A ∪ B) mit dem Additionssatz und prüfe durch Abzählen.</p>
+<details><summary>Lösung</summary><div class="sol"><p>A = {2, 3, 5}, B = {1, 3, 5}, A ∩ B = {3, 5}</p><p>P(A ∪ B) = 3/6 + 3/6 − 2/6 = 4/6 = 2/3</p><p>Abzählen: A ∪ B = {1, 2, 3, 5} hat 4 Elemente, also 4/6. ✓</p></div></details></div>
+<div class="task"><p><b class="t">Aufgabe 3.3</b> Sind A = „Augenzahl kleiner als 3“ und B = „Augenzahl größer als 4“ unvereinbar? Berechne P(A ∪ B).</p>
+<details><summary>Lösung</summary><div class="sol"><p>A = {1, 2}, B = {5, 6}, A ∩ B = { }. Die Ereignisse sind unvereinbar.</p><p>P(A ∪ B) = 2/6 + 2/6 = 4/6 = 2/3</p></div></details></div>
+</section>
+
+<section id="s4">
+<h2>4. Datenreihen</h2>
+<div class="box live"><b>Experiment:</b> Würfelreihe. Du kannst eigene Werte eingeben (Leerzeichen oder Semikolon als Trenner) oder würfeln lassen.
+<textarea id="dt" rows="2" aria-label="Datenreihe">7 4 9 4 10 6 4 8</textarea>
+<div class="row"><button type="button" id="d8">8× würfeln</button><button type="button" class="alt" id="ou">Größten Wert mal 10 nehmen</button></div>
+<details><summary>Kennzahlen zur Kontrolle anzeigen</summary><div class="stats" id="ds" aria-live="polite"></div></details></div>
+<div class="task"><p><b class="t">Aufgabe 4.1</b> Punkte in 8 Kurztests: 7, 4, 9, 4, 10, 6, 4, 8. Bestimme Mittelwert, Median, Modus und Spannweite.</p>
+<details><summary>Lösung</summary><div class="sol"><p>Sortiert: 4, 4, 4, 6, 7, 8, 9, 10 (Summe 52)</p><p>Mittelwert: 52 : 8 = 6,5. Median: (6 + 7) : 2 = 6,5. Modus: 4. Spannweite: 10 − 4 = 6.</p></div></details></div>
+<div class="task"><p><b class="t">Aufgabe 4.2</b> In 4.1 wird aus der 10 eine 40. Was passiert mit Mittelwert und Median? Prüfe mit dem Knopf „Größten Wert mal 10 nehmen“.</p>
+<details><summary>Lösung</summary><div class="sol"><p>Summe 82, Mittelwert 82 : 8 = 10,25 (steigt stark). Der Median bleibt 6,5. Der Median ist unempfindlicher gegen Ausreißer.</p></div></details></div>
+<div class="task"><p><b class="t">Aufgabe 4.3</b> Lass 8-mal würfeln und bestimme alle vier Kennzahlen zuerst von Hand. Vergleiche dann mit der Kontrolle.</p>
+<details><summary>Lösung</summary><div class="sol"><p>Vorgehen: sortieren, Summe durch 8 (Mittelwert), Mittel der 4. und 5. Zahl (Median, da gerade Anzahl), häufigsten Wert suchen (Modus), größte minus kleinste Zahl (Spannweite). Gibt es keinen Wert, der öfter vorkommt als die anderen, hat die Reihe keinen eindeutigen Modus.</p></div></details></div>
+</section>
+
+<section id="s5">
+<h2>5. Einstufige Wahrscheinlichkeiten und Laplace</h2>
+<div class="photos"><figure class="ph"><img src="bilder/urne.jpg" alt="Lottokugeln oder Kugeln in einer Urne" loading="lazy" onerror="this.parentNode.classList.add('miss')"><figcaption>Ziehen aus der Urne</figcaption></figure><figure class="ph"><img src="bilder/skat.jpg" alt="Skatkarten" loading="lazy" onerror="this.parentNode.classList.add('miss')"><figcaption>Skatblatt mit 32 Karten</figcaption></figure></div>
+<div class="box live"><b>Experiment:</b> Urne mit 6 roten, 4 grünen und 2 gelben Kugeln
+<div class="row"><button type="button" data-u="1">1× ziehen</button><button type="button" data-u="100">100× ziehen</button><button type="button" class="alt" id="ur">Zurücksetzen</button></div>
+<div class="stats" aria-live="polite"><div><small>Züge</small><b id="un">0</b></div><div style="background:rgba(230,57,70,.28)"><small>rot</small><b id="ur0">0</b></div><div style="background:rgba(128,185,24,.32)"><small>grün</small><b id="ur1">0</b></div><div style="background:rgba(252,191,73,.45)"><small>gelb</small><b id="ur2">0</b></div></div>
+<div class="log" id="ul"></div></div>
+<div class="task"><p><b class="t">Aufgabe 5.1</b> Wie groß ist die Wahrscheinlichkeit, aus der Urne (a) grün, (b) nicht rot, (c) rot oder gelb zu ziehen?</p>
+<details><summary>Lösung</summary><div class="sol"><p>|Ω| = 12</p><p>(a) P(grün) = 4/12 = 1/3</p><p>(b) P(nicht rot) = 1 − 6/12 = 1/2</p><p>(c) P(rot oder gelb) = 8/12 = 2/3</p></div></details></div>
+<div class="task"><p><b class="t">Aufgabe 5.2</b> Ziehe 100-mal. Wie viele grüne Kugeln erwartest du? Vergleiche die relative Häufigkeit mit P(grün). Warum stimmt sie nicht genau überein?</p>
+<details><summary>Lösung</summary><div class="sol"><p>Erwartet: etwa 1/3 · 100 ≈ 33 grüne Kugeln. Der Wert schwankt von Lauf zu Lauf um diese Zahl, weil Zufall im Spiel ist. Die Wahrscheinlichkeit 1/3 sagt etwas über das lange Ergebnis, nicht über den einzelnen Lauf.</p></div></details></div>
+<div class="task"><p><b class="t">Aufgabe 5.3</b> Aus einem Skatblatt (32 Karten) wird eine Karte gezogen. Bestimme P(Bube) und P(Herz oder Bube).</p>
+<details><summary>Lösung</summary><div class="sol"><p>P(Bube) = 4/32 = 1/8</p><p>Herz und Bube überschneiden sich im Herz-Buben:</p><p>P(Herz ∪ Bube) = 8/32 + 4/32 − 1/32 = 11/32</p></div></details></div>
+</section>
+</main>
+<footer>Wahrscheinlichkeit · Aufgaben mit Experimenten<br>Bilder: <a href="https://commons.wikimedia.org/wiki/File:6sided_dice.jpg">Diacritica</a> (CC BY-SA 3.0) und <a href="https://commons.wikimedia.org/wiki/File:W%C3%BCrfel,_gemischt_--_2021_--_5577.jpg">Dietmar Rabich</a> (CC BY-SA 4.0), Wikimedia Commons</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const fr=(k,n)=>{if(k===0)return"0";if(k===n)return"1";const g=gcd(k,n);return k/g+"/"+n/g};
+const de=(x,d=2)=>(Math.round(x*10**d)/10**d).toString().replace(".",",");
+const set=a=>a.length?"{"+a.join(", ")+"}":"{ }";
+const rnd=k=>Math.floor(Math.random()*k);
+
+$("pm").onclick=e=>{const on=document.body.classList.toggle("pres");e.target.setAttribute("aria-pressed",on);e.target.textContent=on?"Normalansicht":"Präsentationsmodus"};
+
+/* 1: Würfel / Glücksrad */
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,T=ms=>RM?0:ms;
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const cube=$("cube"),dhop=$("dhop"),m=(a,b)=>((a%b)+b)%b;
+[[1,""],[6,"rotateY(180deg)"],[3,"rotateY(90deg)"],[4,"rotateY(-90deg)"],[2,"rotateX(90deg)"],[5,"rotateX(-90deg)"]].forEach(([v,t])=>{
+ const f=document.createElement("div");f.className="df";f.style.transform=t+" translateZ(42px)";
+ for(let i=0;i<9;i++){const sp=document.createElement("span");if(PIPS[v].includes(i))sp.className="on";f.appendChild(sp)}cube.appendChild(f)});
+const DT={1:[0,0],6:[0,180],3:[0,-90],4:[0,90],2:[-90,0],5:[90,0]};let cax=0,cay=0;
+function setDie(v,anim){const[tx,ty]=DT[v];if(anim){cax+=720+m(tx-cax,360);cay+=1080+m(ty-cay,360)}else{cax=tx;cay=ty}
+ cube.style.transition=anim?"":"none";cube.style.transform=`rotateX(${cax}deg) rotateY(${cay}deg)`;if(!anim){void cube.offsetWidth;cube.style.transition=""}}
+setDie(1,false);
+const coinEl=$("coin");for(let z=-5;z<=5;z++){const e=document.createElement("div");e.className="ce";e.style.transform=`translateZ(${z}px)`;coinEl.insertBefore(e,coinEl.firstChild)}
+const pt=(a,r)=>[100+r*Math.sin(a*Math.PI/180),100-r*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1));
+for(let i=0;i<8;i++){const a0=i*45,p0=pt(a0,95),p1=pt(a0+45,95),tp=pt(a0+22.5,64);
+ $("wh").insertAdjacentHTML("beforeend",`<path class="w${i}" d="M100 100L${p0}A95 95 0 0 1 ${p1}Z"/><text class="t${i%2}" transform="translate(${tp}) rotate(${a0+22.5})" text-anchor="middle" dominant-baseline="central">${i+1}</text>`)}
+let wl=[],busy=false,wrot=0;
+const lock=v=>{busy=v;$("w6").disabled=$("w8").disabled=v};
+function fin(r,name){wl.push(r);$("wl").textContent=name+" – bisherige Ergebnisse: "+wl.slice(-15).join(", ");lock(false)}
+$("w6").onclick=()=>{if(busy)return;lock(true);const r=rnd(6)+1;dhop.classList.remove("hop");void dhop.offsetWidth;dhop.classList.add("hop");setDie(r,true);
+ setTimeout(()=>{$("die").setAttribute("aria-label","Würfel zeigt "+r);fin(r,"Würfel")},T(1050))};
+$("w8").onclick=()=>{if(busy)return;lock(true);const r=rnd(8)+1,want=(360-((r-1)*45+22.5))%360;wrot+=1440+((want-wrot%360)+360)%360;
+ $("whw").style.transform="rotate("+wrot+"deg)";setTimeout(()=>fin(r,"Glücksrad"),T(2500))};
+$("wc").onclick=()=>{if(busy)return;wl=[];$("wl").textContent="Noch kein Wurf."};
+
+/* 2: Münzwurf */
+let n=0,hit=0,hist=[];
+function draw(){
+ const c=$("cv"),x=c.getContext("2d"),W=c.width,H=c.height,s=getComputedStyle(document.body),p=28,yy=v=>H-p-(H-2*p)*v;
+ x.clearRect(0,0,W,H);x.font="14px sans-serif";x.fillStyle=s.getPropertyValue("--mut");x.strokeStyle=s.getPropertyValue("--line");x.lineWidth=1;
+ [0,.25,.5,.75,1].forEach(v=>{x.beginPath();x.moveTo(50,yy(v));x.lineTo(W-10,yy(v));x.stroke();x.fillText(de(v),8,yy(v)+4)});
+ x.setLineDash([8,6]);x.strokeStyle=s.getPropertyValue("--red");x.lineWidth=2;x.beginPath();x.moveTo(50,yy(.5));x.lineTo(W-10,yy(.5));x.stroke();x.setLineDash([]);
+ if(hist.length<2)return;x.strokeStyle=s.getPropertyValue("--teal");x.lineWidth=3;x.beginPath();
+ hist.forEach((v,i)=>{const px=50+(W-60)*i/(hist.length-1);i?x.lineTo(px,yy(v)):x.moveTo(px,yy(v))});x.stroke();
+}
+function upd(){$("mn").textContent=n;$("ma").textContent=hit;$("mq").textContent=n?de(hit/n,3)+" ("+de(hit/n*100,1)+" %)":"–";draw()}
+let cbusy=false,crot=0;
+document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{if(cbusy)return;cbusy=true;
+ const bs=document.querySelectorAll("[data-n],#mr");bs.forEach(x=>x.disabled=true);
+ const k=+b.dataset.n,res=Array.from({length:k},()=>rnd(2)),last=res[k-1];
+ crot+=1080+(((last?0:180)-crot%360)+360)%360;
+ const w=$("coinw");w.classList.remove("hop");void w.offsetWidth;w.classList.add("hop");$("coin").style.transform="rotateX("+crot+"deg)";
+ setTimeout(()=>{res.forEach(z=>{n++;hit+=z;hist.push(hit/n)});
+  if(hist.length>600){const st=hist.length/600;hist=Array.from({length:600},(_,i)=>hist[Math.floor(i*st)])}
+  $("ml").textContent=(k>1?"Letzter von "+k+" Würfen: ":"Wurf: ")+(last?"Zahl":"Kopf");upd();bs.forEach(x=>x.disabled=false);cbusy=false},T(1050))});
+$("mr").onclick=()=>{n=0;hit=0;hist=[];$("ml").textContent="";upd()};
+matchMedia("(prefers-color-scheme:dark)").onchange=draw;upd();
+
+/* 3: Ereignis-Baukasten */
+const A=new Set(),B=new Set();
+function mk(id,S){for(let i=1;i<=6;i++){const b=document.createElement("button");b.type="button";b.className="face";b.textContent=i;b.setAttribute("aria-pressed","false");
+ b.onclick=()=>{S.has(i)?S.delete(i):S.add(i);b.setAttribute("aria-pressed",S.has(i));calc()};$(id).appendChild(b)}}
+mk("fa",A);mk("fb",B);
+function calc(){
+ const all=[1,2,3,4,5,6],a=all.filter(v=>A.has(v)),b=all.filter(v=>B.has(v));
+ const r=[["A",a],["B",b],["A ∩ B (und)",a.filter(v=>B.has(v))],["A ∪ B (oder)",all.filter(v=>A.has(v)||B.has(v))],["A \\ B",a.filter(v=>!B.has(v))],["Gegenereignis von A",all.filter(v=>!A.has(v))]];
+ $("eo").innerHTML=r.map(([t,s])=>`<div><small>${t}</small>${set(s)}<small>P = ${fr(s.length,6)}</small></div>`).join("")+
+ `<div><small>Additionssatz</small>${fr(a.length,6)} + ${fr(b.length,6)} − ${fr(r[2][1].length,6)} = ${fr(r[3][1].length,6)}<small>${r[2][1].length===0&&a.length&&b.length?"A und B sind unvereinbar":"stimmt mit A ∪ B überein"}</small></div>`;
+}
+$("pc").onclick=()=>{A.clear();B.clear();document.querySelectorAll(".face").forEach(b=>b.setAttribute("aria-pressed","false"));calc()};
+calc();
+
+/* 4: Datenreihe */
+const parse=()=>$("dt").value.split(/[\s;]+/).map(s=>parseFloat(s.replace(",","."))).filter(x=>!isNaN(x));
+function stat(){
+ const v=parse();if(!v.length){$("ds").innerHTML="";return}
+ const s=[...v].sort((a,b)=>a-b),m=s.length,sum=s.reduce((a,b)=>a+b,0),med=m%2?s[(m-1)/2]:(s[m/2-1]+s[m/2])/2;
+ const cnt={};s.forEach(x=>cnt[x]=(cnt[x]||0)+1);const mx=Math.max(...Object.values(cnt)),mod=Object.keys(cnt).filter(k=>cnt[k]===mx);
+ $("ds").innerHTML=`<div style="flex-basis:100%"><small>sortiert</small>${s.map(x=>de(x)).join(", ")}</div><div><small>Mittelwert</small><b>${de(sum/m)}</b></div><div><small>Median</small><b>${de(med)}</b></div><div><small>Modus</small><b>${mx===1?"keiner":mod.map(x=>de(+x)).join(", ")}</b></div><div><small>Spannweite</small><b>${de(s[m-1]-s[0])}</b></div>`;
+}
+$("dt").oninput=stat;
+$("d8").onclick=()=>{const bt=$("d8");bt.disabled=true;let c=0;const iv=setInterval(()=>{$("dt").value=Array.from({length:8},()=>rnd(6)+1).join(" ");stat();if(++c>=(RM?1:9)){clearInterval(iv);bt.disabled=false}},T(80))};
+$("ou").onclick=()=>{const v=parse();if(v.length){v[v.indexOf(Math.max(...v))]*=10;$("dt").value=v.map(x=>String(x).replace(".",",")).join(" ");stat()}};
+stat();
+
+/* 5: Urne */
+let un=0,uc=[0,0,0];const names=["rot","grün","gelb"],urn=[0,0,0,0,0,0,1,1,1,1,2,2];
+function zieh(k){for(let i=0;i<k;i++){uc[urn[rnd(12)]]++;un++}
+ $("un").textContent=un;uc.forEach((c,i)=>$("ur"+i).textContent=c);
+ $("ul").textContent=un?"Relative Häufigkeiten: "+names.map((t,i)=>t+" "+de(uc[i]/un,3)).join(" · "):""}
+document.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>zieh(+b.dataset.u));
+$("ur").onclick=()=>{un=0;uc=[0,0,0];zieh(0)};
+</script>
+</body>
+</html>
