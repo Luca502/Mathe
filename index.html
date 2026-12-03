@@ -13,7 +13,7 @@ body::before{content:"";display:block;height:10px;background:linear-gradient(90d
 #s1{--acc:#d62839;--onacc:#fff}#s2{--acc:#c25100;--onacc:#fff}#s3{--acc:#2b7a3d;--onacc:#fff}#s4{--acc:#1b6ca8;--onacc:#fff}#s5{--acc:#7b3fb0;--onacc:#fff}
 @media(prefers-color-scheme:dark){#s1{--acc:#ff6b78;--onacc:#0f1a1f}#s2{--acc:#ffa05a;--onacc:#0f1a1f}#s3{--acc:#6fd78a;--onacc:#0f1a1f}#s4{--acc:#66b9f2;--onacc:#0f1a1f}#s5{--acc:#c9a2ff;--onacc:#0f1a1f}}
 nav a{border-bottom:4px solid transparent}
-nav a:nth-of-type(1){border-color:#e63946}nav a:nth-of-type(2){border-color:#f77f00}nav a:nth-of-type(3){border-color:#80b918}nav a:nth-of-type(4){border-color:#1d7fb8}nav a:nth-of-type(5){border-color:#7b5ea7}
+nav a:nth-of-type(1){border-color:#e63946}nav a:nth-of-type(2){border-color:#f77f00}nav a:nth-of-type(3){border-color:#80b918}nav a:nth-of-type(4){border-color:#1d7fb8}nav a:nth-of-type(5){border-color:#7b5ea7}nav a:nth-of-type(6){border-color:#2a9d8f}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
@@ -89,11 +89,22 @@ footer{text-align:center;color:var(--mut);padding:2rem 1rem;font-size:.85rem}
 .cf{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font:800 1.2rem "Bricolage Grotesque",sans-serif;color:#5a3b00;text-shadow:0 1px 0 rgba(255,255,255,.6);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:conic-gradient(from 20deg,#f9e27d,#d9a006,#fff1a8,#c58a00,#f9e27d);box-shadow:inset 0 0 0 4px #b98200,inset 0 0 0 7px rgba(255,240,170,.7),inset 0 -8px 16px rgba(120,70,0,.4)}
 .cf.z{transform:translateZ(6px)}.cf.k{transform:rotateX(180deg) translateZ(6px)}
 @media(prefers-reduced-motion:reduce){.cube,.coin{transition:none}.dhop.hop,.coinwrap.hop{animation:none}}
+.steps{margin:.5rem 0;padding-left:1.4rem}.steps li{margin:.25rem 0}
+#hd{--acc:#0f6e6a;--onacc:#fff}
+@media(prefers-color-scheme:dark){#hd{--acc:#4fc1b8;--onacc:#0f1a1f}}
+.dl{display:inline-block;background:var(--acc);color:var(--onacc);font-weight:700;text-decoration:none;padding:.55rem 1rem;border-radius:8px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;margin:1rem 0}
+.hgrid .box{margin:0;border-top:8px solid var(--c,var(--acc))}
+.hgrid h3{margin:0 0 .4em;color:var(--c,var(--acc))}
+.hgrid ul{margin:.3em 0;padding-left:1.2rem}.hgrid li{margin:.15rem 0}
+.hgrid table{width:100%;font-size:.92em}
+.hgrid .f{font:700 1em Georgia,serif;background:var(--tint);padding:.1em .45em;border-radius:6px;display:inline-block;margin:.1em 0}
+@media print{.printh header,.printh main>section:not(#hd),.printh footer{display:none}.hgrid .box{break-inside:avoid}body,.hgrid .box{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
 <nav aria-label="Abschnitte">
-<a href="#s1">Begriffe</a><a href="#s2">Häufigkeit</a><a href="#s3">Verknüpfung</a><a href="#s4">Datenreihen</a><a href="#s5">Laplace</a>
+<a href="#s1">Begriffe</a><a href="#s2">Häufigkeit</a><a href="#s3">Verknüpfung</a><a href="#s4">Datenreihen</a><a href="#s5">Laplace</a><a href="#hd">Handout</a>
 <button id="pm" type="button" class="alt" aria-pressed="false">Präsentationsmodus</button>
 </nav>
 <header>
@@ -139,16 +150,33 @@ footer{text-align:center;color:var(--mut);padding:2rem 1rem;font-size:.85rem}
 <section id="s3">
 <h2>3. Verknüpfung von Ereignissen</h2>
 <figure class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/W%C3%BCrfel,_gemischt_--_2021_--_5577.jpg?width=900" alt="Viele bunte Würfel durcheinander" loading="lazy" onerror="this.parentNode.classList.add('miss')"><figcaption>Würfel zum Verknüpfen von Ereignissen. Foto: Dietmar Rabich, Wikimedia Commons, CC BY-SA 4.0</figcaption></figure>
-<div class="box live"><b>Experiment:</b> Ereignis-Baukasten (Würfel). Tippe die Augenzahlen an, die zu A bzw. B gehören.
-<div class="row"><span class="lab">A</span><span id="fa" class="row" style="margin:0"></span></div>
-<div class="row"><span class="lab">B</span><span id="fb" class="row" style="margin:0"></span></div>
-<div class="row"><button type="button" class="alt" id="pc">Leeren</button></div>
-<details><summary>Ergebnisse zur Kontrolle anzeigen</summary><div class="out" id="eo" aria-live="polite"></div></details></div>
-<div class="task"><p><b class="t">Aufgabe 3.1</b> Beim Würfel sei A = „gerade Zahl“ und B = „größer als 3“. Gib A, B, A ∩ B, A ∪ B und A \ B an. Kontrolliere im Baukasten.</p>
-<details><summary>Lösung</summary><div class="sol"><p>A = {2, 4, 6}, B = {4, 5, 6}</p><p>A ∩ B = {4, 6}, A ∪ B = {2, 4, 5, 6}, A \ B = {2}</p></div></details></div>
-<div class="task"><p><b class="t">Aufgabe 3.2</b> Beim Würfel sei A = „Primzahl“ und B = „ungerade“. Bestimme P(A ∪ B) mit dem Additionssatz und prüfe durch Abzählen.</p>
+<div class="box"><b>Fachbegriffe</b> <span style="color:var(--mut)">(Beispiel Würfel: A = {2, 4, 6}, B = {4, 5, 6})</span>
+<div style="overflow-x:auto"><table><tr><th>Zeichen</th><th>Fachbegriff</th><th>Sprechweise</th><th>Beispiel</th></tr>
+<tr><td>A ∩ B</td><td><b>Schnittmenge</b></td><td>A und B (in beiden)</td><td>{4, 6}</td></tr>
+<tr><td>A ∪ B</td><td><b>Vereinigungsmenge</b></td><td>A oder B (mindestens in einem)</td><td>{2, 4, 5, 6}</td></tr>
+<tr><td>A \ B</td><td><b>Differenzmenge</b></td><td>A ohne B</td><td>{2}</td></tr>
+<tr><td>Ā</td><td><b>Gegenereignis</b> (Komplement)</td><td>nicht A</td><td>{1, 3, 5}</td></tr>
+<tr><td>A ∩ B = { }</td><td><b>unvereinbar</b> (disjunkt)</td><td>kein gemeinsames Ergebnis</td><td>„gerade“ und „ungerade“</td></tr>
+<tr><td>{ }</td><td><b>leere Menge</b></td><td>unmögliches Ereignis, P = 0</td><td>„Augenzahl 7“</td></tr>
+<tr><td>A ⊆ Ω</td><td><b>Teilmenge</b></td><td>jedes Ereignis ist Teilmenge von Ω</td><td>{2, 4, 6} ⊆ {1, …, 6}</td></tr></table></div></div>
+<div class="box live"><b>Lösungs-Baukasten (Würfel)</b>
+<p style="margin:.4em 0">Hier musst du nichts eintippen und nichts rechnen. Du klickst nur an, was in der Aufgabe steht, und die Seite zeigt dir sofort die Lösung.</p>
+<ol class="steps"><li><b>Aufgabe lesen.</b> Dort steht, was A und B sind, z. B. A = „gerade Zahl“.</li><li><b>A anklicken:</b> Klicke in der Zeile A alle Augenzahlen an, die zu A passen. Bei „gerade Zahl“ sind das 2, 4 und 6. Angeklickte Zahlen färben sich.</li><li><b>B anklicken:</b> Mache dasselbe in der Zeile B.</li><li><b>Lösung ablesen:</b> Unten erscheinen sofort die Schnittmenge A ∩ B („A und B“), die Vereinigungsmenge A ∪ B („A oder B“), die Differenzmenge A \ B („A ohne B“), das Gegenereignis und alle Wahrscheinlichkeiten.</li></ol>
+<div class="row"><span class="lab" style="min-width:2rem">A</span><span id="fa" class="row" style="margin:0"></span></div>
+<div class="row"><span class="lab" style="min-width:2rem">B</span><span id="fb" class="row" style="margin:0"></span></div>
+<div class="row"><button type="button" class="alt" id="pc">Alles leeren</button></div>
+<div class="out" id="eo" aria-live="polite"></div></div>
+<div class="task"><p><b class="t">Aufgabe 3.1</b></p><p><b>Gegeben:</b> Würfel, A = „gerade Zahl“, B = „größer als 3“.</p>
+<p><b>Klicke an:</b> bei A die geraden Zahlen, bei B die Zahlen größer als 3.</p>
+<p><b>Lies ab:</b> die Schnittmenge A ∩ B, die Vereinigungsmenge A ∪ B und die Differenzmenge A \ B sowie P(A ∩ B).</p></div>
+<details><summary>Lösung</summary><div class="sol"><p>A = {2, 4, 6}, B = {4, 5, 6}</p><p>A ∩ B = {4, 6}, A ∪ B = {2, 4, 5, 6}, A \ B = {2}</p><p>P(A ∩ B) = 2/6 = 1/3</p></div></details></div>
+<div class="task"><p><b class="t">Aufgabe 3.2</b></p><p><b>Gegeben:</b> Würfel, A = „Primzahl“, B = „ungerade“.</p>
+<p><b>Klicke an:</b> bei A die Primzahlen, bei B die ungeraden Zahlen.</p>
+<p><b>Lies ab:</b> P(A), P(B), P(A ∩ B) und P(A ∪ B). Die Karte „Additionssatz“ zeigt, dass P(A) + P(B) − P(A ∩ B) genau P(A ∪ B) ergibt.</p></div>
 <details><summary>Lösung</summary><div class="sol"><p>A = {2, 3, 5}, B = {1, 3, 5}, A ∩ B = {3, 5}</p><p>P(A ∪ B) = 3/6 + 3/6 − 2/6 = 4/6 = 2/3</p><p>Abzählen: A ∪ B = {1, 2, 3, 5} hat 4 Elemente, also 4/6. ✓</p></div></details></div>
-<div class="task"><p><b class="t">Aufgabe 3.3</b> Sind A = „Augenzahl kleiner als 3“ und B = „Augenzahl größer als 4“ unvereinbar? Berechne P(A ∪ B).</p>
+<div class="task"><p><b class="t">Aufgabe 3.3</b></p><p><b>Gegeben:</b> Würfel, A = „Augenzahl kleiner als 3“, B = „Augenzahl größer als 4“.</p>
+<p><b>Klicke an:</b> bei A die Zahlen kleiner als 3, bei B die Zahlen größer als 4.</p>
+<p><b>Lies ab:</b> (a) Ist A ∩ B leer? Dann sind A und B unvereinbar. Die Karte „Additionssatz“ sagt es dir auch. (b) P(A ∪ B).</p></div>
 <details><summary>Lösung</summary><div class="sol"><p>A = {1, 2}, B = {5, 6}, A ∩ B = { }. Die Ereignisse sind unvereinbar.</p><p>P(A ∪ B) = 2/6 + 2/6 = 4/6 = 2/3</p></div></details></div>
 </section>
 
@@ -179,6 +207,50 @@ footer{text-align:center;color:var(--mut);padding:2rem 1rem;font-size:.85rem}
 <details><summary>Lösung</summary><div class="sol"><p>Erwartet: etwa 1/3 · 100 ≈ 33 grüne Kugeln. Der Wert schwankt von Lauf zu Lauf um diese Zahl, weil Zufall im Spiel ist. Die Wahrscheinlichkeit 1/3 sagt etwas über das lange Ergebnis, nicht über den einzelnen Lauf.</p></div></details></div>
 <div class="task"><p><b class="t">Aufgabe 5.3</b> Aus einem Skatblatt (32 Karten) wird eine Karte gezogen. Bestimme P(Bube) und P(Herz oder Bube).</p>
 <details><summary>Lösung</summary><div class="sol"><p>P(Bube) = 4/32 = 1/8</p><p>Herz und Bube überschneiden sich im Herz-Buben:</p><p>P(Herz ∪ Bube) = 8/32 + 4/32 − 1/32 = 11/32</p></div></details></div>
+</section>
+<section id="hd">
+<h2>Handout: Die Grundlagen auf einen Blick</h2>
+<div class="row"><a class="dl" href="handout.pdf" download>Handout als PDF herunterladen (1 Seite)</a><button type="button" class="alt" id="hp">Diese Ansicht drucken</button></div>
+<p style="color:var(--mut);margin:.2rem 0">Die Datei <b>handout.pdf</b> muss im selben Ordner wie die index.html liegen, damit der Download funktioniert.</p>
+<div class="hgrid">
+
+<div class="box" style="--c:#d62839"><h3>1. Zufallsversuch und Begriffe</h3>
+<p><b>Zufallsversuch:</b> Das Ergebnis lässt sich nicht vorhersagen, der Versuch ist beliebig oft unter gleichen Bedingungen wiederholbar, und alle möglichen Ergebnisse sind vorher bekannt (mindestens 2).</p>
+<ul><li><b>Ergebnis ω:</b> ein möglicher Ausgang, z. B. die 4</li><li><b>Ergebnismenge Ω:</b> alle Ergebnisse. Würfel: {1, 2, 3, 4, 5, 6}</li><li><b>Ereignis E:</b> Teilmenge von Ω, z. B. „gerade“ = {2, 4, 6}</li><li><b>Elementarereignis:</b> nur ein Ergebnis, z. B. {5}</li><li><b>Sicheres Ereignis:</b> ganz Ω, P = 1</li><li><b>Unmögliches Ereignis:</b> { }, P = 0</li><li><b>Gegenereignis Ē:</b> alles in Ω, was nicht in E liegt</li></ul>
+<p><b>Beispiel Glücksrad</b> (8 Felder): Ω = {1, …, 8}, E = „durch 3 teilbar“ = {3, 6}, Ē = {1, 2, 4, 5, 7, 8}.</p><p style="color:var(--mut)">Kein Zufallsversuch: Wasser erhitzen und beobachten, ob es bei 100 °C kocht (vorhersagbar).</p></div>
+
+<div class="box" style="--c:#c25100"><h3>2. Häufigkeit und Wahrscheinlichkeit</h3>
+<ul><li><b>Absolute Häufigkeit:</b> gezählte Anzahl</li><li><b>Relative Häufigkeit:</b> absolut : n</li></ul>
+<p>Beispiele: 50 Würfe, 9-mal die Sechs: 9/50 = 0,18 = 18 %. Münze 80-mal, 46-mal „Zahl“: 46/80 = 0,575 = 57,5 %.</p>
+<p><b>Gesetz der großen Zahlen:</b> Bei wenigen Versuchen schwankt die relative Häufigkeit stark, bei sehr vielen stabilisiert sie sich um die Wahrscheinlichkeit P(E).</p>
+<p><span class="f">0 ≤ P(E) ≤ 1</span> <span class="f">P(Ω) = 1</span> <span class="f">P({ }) = 0</span> <span class="f">P(Ē) = 1 − P(E)</span></p><p>Beispiel: P(E) = 0,35, also P(Ē) = 0,65. Aus 10 Würfen mit 4 Sechsen folgt nicht P(Sechs) = 40 %.</p></div>
+
+<div class="box" style="--c:#2b7a3d"><h3>3. Ereignisse verknüpfen</h3>
+<p>Beispiel Würfel: A = {2, 4, 6}, B = {4, 5, 6}</p>
+<table><tr><th>Zeichen</th><th>Sprechweise</th><th>Beispiel</th></tr>
+<tr><td>A ∩ B</td><td>Schnittmenge: A und B</td><td>{4, 6}</td></tr>
+<tr><td>A ∪ B</td><td>Vereinigungsmenge: A oder B (auch beides)</td><td>{2, 4, 5, 6}</td></tr>
+<tr><td>A \ B</td><td>Differenzmenge: A ohne B</td><td>{2}</td></tr>
+<tr><td>Ē</td><td>Gegenereignis (Komplement): nicht E</td><td>Ā = {1, 3, 5}</td></tr></table>
+<p><b>Unvereinbar (disjunkt):</b> A ∩ B = { }, z. B. „gerade“ und „ungerade“.</p>
+<p><b>Additionssatz:</b><br><span class="f">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</span><br>Ergebnisse in A und B würden sonst doppelt gezählt. Bei unvereinbaren Ereignissen entfällt der letzte Teil.</p><p><b>Beispiel 1:</b> A = Primzahl {2, 3, 5}, B = ungerade {1, 3, 5}, A ∩ B = {3, 5}: P(A ∪ B) = 3/6 + 3/6 − 2/6 = 2/3.</p><p><b>Beispiel 2:</b> A = {1, 2}, B = {5, 6} (unvereinbar): P(A ∪ B) = 2/6 + 2/6 = 2/3.</p></div>
+
+<div class="box" style="--c:#1b6ca8"><h3>4. Datenreihen</h3>
+<p>Beispiel (Fehler in 6 Tests): 6, 3, 9, 5, 12, 5. Sortiert: 3, 5, 5, 6, 9, 12.</p>
+<ul><li><b>Mittelwert:</b> alle addieren, durch die Anzahl teilen. 40 : 6 ≈ 6,67</li><li><b>Median:</b> mittlerer Wert der sortierten Reihe. Bei gerader Anzahl das Mittel der beiden mittleren: (5 + 6) : 2 = 5,5</li><li><b>Modus:</b> häufigster Wert. Hier 5</li><li><b>Spannweite:</b> größter minus kleinster Wert. 12 − 3 = 9</li></ul>
+<p>Der Median ist unempfindlicher gegen <b>Ausreißer</b> als der Mittelwert: Wird die 12 zu 100, steigt das Mittel stark, der Median bleibt 5,5.</p><p><b>Beispiel 2:</b> 7, 4, 9, 4, 10, 6, 4, 8. Mittel 6,5, Median 6,5, Modus 4, Spannweite 6.</p></div>
+
+<div class="box" style="--c:#7b3fb0"><h3>5. Laplace-Wahrscheinlichkeit</h3>
+<p><b>Laplace-Experiment:</b> alle Ergebnisse sind gleich wahrscheinlich (fairer Würfel, faire Münze, Zug aus gut gemischter Urne). Einstufig heißt: nur ein Schritt.</p>
+<p><span class="f">P(E) = |E| : |Ω|</span> (günstige : mögliche Ergebnisse)</p>
+<ul><li>Würfel, „Primzahl“ = {2, 3, 5}: 3/6 = 1/2</li><li>Skatblatt, „Herz“: 8/32 = 1/4</li><li>Urne 5 rot, 3 blau, „blau“: 3/8</li><li>Würfel, „keine Sechs“: 1 − 1/6 = 5/6</li><li>Urne 6 rot, 4 grün, 2 gelb, „nicht rot“: 1 − 6/12 = 1/2</li><li>Skatblatt, „Herz oder Bube“: 8/32 + 4/32 − 1/32 = 11/32</li></ul>
+<p><b>Achtung:</b> Nur bei gleich wahrscheinlichen Ergebnissen. Bei gezinktem Würfel oder Reißzwecke schätzt man P über die relative Häufigkeit bei vielen Versuchen.</p></div>
+
+<div class="box" style="--c:#0f6e6a"><h3>So gehst du vor</h3>
+<ol style="margin:.3em 0;padding-left:1.3rem"><li>Ω aufschreiben und zählen: |Ω|</li><li>Das Ereignis als Menge aufschreiben: |E|</li><li>Bei „und“ den Schnitt, bei „oder“ die Vereinigung bilden</li><li>P(E) = |E| : |Ω|, Bruch kürzen</li><li>Bei „nicht“ oder „keine“ mit dem Gegenereignis rechnen: 1 − P(E)</li><li>Überlappen sich die Ereignisse, den Schnitt einmal abziehen (Additionssatz)</li></ol>
+<p><b>Typische Fehler:</b></p><ul><li>Ω nicht vollständig aufgeschrieben</li><li>„Oder“ als „entweder … oder“ gelesen</li><li>Schnitt beim Additionssatz vergessen</li><li>Laplace ohne gleich wahrscheinliche Ergebnisse</li><li>Median ohne Sortieren bestimmt</li></ul></div>
+
+</div>
 </section>
 </main>
 <footer>Wahrscheinlichkeit · Aufgaben mit Experimenten<br>Bilder: <a href="https://commons.wikimedia.org/wiki/File:6sided_dice.jpg">Diacritica</a> (CC BY-SA 3.0) und <a href="https://commons.wikimedia.org/wiki/File:W%C3%BCrfel,_gemischt_--_2021_--_5577.jpg">Dietmar Rabich</a> (CC BY-SA 4.0), Wikimedia Commons</footer>
@@ -247,13 +319,15 @@ function mk(id,S){for(let i=1;i<=6;i++){const b=document.createElement("button")
 mk("fa",A);mk("fb",B);
 function calc(){
  const all=[1,2,3,4,5,6],a=all.filter(v=>A.has(v)),b=all.filter(v=>B.has(v));
- const r=[["A",a],["B",b],["A ∩ B (und)",a.filter(v=>B.has(v))],["A ∪ B (oder)",all.filter(v=>A.has(v)||B.has(v))],["A \\ B",a.filter(v=>!B.has(v))],["Gegenereignis von A",all.filter(v=>!A.has(v))]];
+ const r=[["A",a],["B",b],["Schnittmenge A ∩ B (und)",a.filter(v=>B.has(v))],["Vereinigungsmenge A ∪ B (oder)",all.filter(v=>A.has(v)||B.has(v))],["Differenzmenge A \\ B (A ohne B)",a.filter(v=>!B.has(v))],["Gegenereignis Ā (Komplement von A)",all.filter(v=>!A.has(v))]];
  $("eo").innerHTML=r.map(([t,s])=>`<div><small>${t}</small>${set(s)}<small>P = ${fr(s.length,6)}</small></div>`).join("")+
- `<div><small>Additionssatz</small>${fr(a.length,6)} + ${fr(b.length,6)} − ${fr(r[2][1].length,6)} = ${fr(r[3][1].length,6)}<small>${r[2][1].length===0&&a.length&&b.length?"A und B sind unvereinbar":"stimmt mit A ∪ B überein"}</small></div>`;
+ `<div><small>Additionssatz</small>${fr(a.length,6)} + ${fr(b.length,6)} − ${fr(r[2][1].length,6)} = ${fr(r[3][1].length,6)}<small>${r[2][1].length===0&&a.length&&b.length?"A und B sind unvereinbar":"= P(A ∪ B)"}</small></div>`;
 }
 $("pc").onclick=()=>{A.clear();B.clear();document.querySelectorAll(".face").forEach(b=>b.setAttribute("aria-pressed","false"));calc()};
 calc();
 
+$("hp").onclick=()=>{document.body.classList.add("printh");window.print()};
+window.addEventListener("afterprint",()=>document.body.classList.remove("printh"));
 /* 4: Datenreihe */
 const parse=()=>$("dt").value.split(/[\s;]+/).map(s=>parseFloat(s.replace(",","."))).filter(x=>!isNaN(x));
 function stat(){
