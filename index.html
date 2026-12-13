@@ -194,12 +194,12 @@ footer{text-align:center;color:var(--mut);padding:2rem 1rem;font-size:.85rem}
 <textarea id="dt" rows="2" aria-label="Datenreihe">7 4 9 4 10 6 4 8</textarea>
 <div class="row"><button type="button" id="d8">8× würfeln</button><button type="button" class="alt" id="ou">Größten Wert mal 10 nehmen</button></div>
 <details><summary>Kennzahlen zur Kontrolle anzeigen</summary><div class="stats" id="ds" aria-live="polite"></div></details></div>
-<div class="task"><p><b class="t">Aufgabe 4.1</b> Punkte in 8 Kurztests: 7, 4, 9, 4, 10, 6, 4, 8. Bestimme Mittelwert, Median, Modus und Spannweite.</p>
-<details><summary>Lösung</summary><div class="sol"><p>Sortiert: 4, 4, 4, 6, 7, 8, 9, 10 (Summe 52)</p><p>Mittelwert: 52 : 8 = 6,5. Median: (6 + 7) : 2 = 6,5. Modus: 4. Spannweite: 10 − 4 = 6.</p></div></details></div>
-<div class="task"><p><b class="t">Aufgabe 4.2</b> In 4.1 wird aus der 10 eine 40. Was passiert mit Mittelwert und Median? Prüfe mit dem Knopf „Größten Wert mal 10 nehmen“.</p>
-<details><summary>Lösung</summary><div class="sol"><p>Summe 82, Mittelwert 82 : 8 = 10,25 (steigt stark). Der Median bleibt 6,5. Der Median ist unempfindlicher gegen Ausreißer.</p></div></details></div>
+<div class="task"><p><b class="t">Aufgabe 4.1</b> Punkte in 8 Kurztests: 7, 4, 9, 4, 10, 6, 4, 8. Bestimme das arithmetische Mittel, den Median, den Modus und die Spannweite.</p>
+<details><summary>Lösung</summary><div class="sol"><p>Sortiert: 4, 4, 4, 6, 7, 8, 9, 10 (Summe 52)</p><p>Arithmetisches Mittel: 52 : 8 = 6,5. Median: (6 + 7) : 2 = 6,5. Modus: 4. Spannweite: 10 − 4 = 6.</p></div></details></div>
+<div class="task"><p><b class="t">Aufgabe 4.2</b> In 4.1 wird aus der 10 eine 40. Was passiert mit dem arithmetischen Mittel und dem Median? Prüfe mit dem Knopf „Größten Wert mal 10 nehmen“.</p>
+<details><summary>Lösung</summary><div class="sol"><p>Summe 82, arithmetisches Mittel 82 : 8 = 10,25 (steigt stark). Der Median bleibt 6,5. Der Median ist unempfindlicher gegen Ausreißer.</p></div></details></div>
 <div class="task"><p><b class="t">Aufgabe 4.3</b> Lass 8-mal würfeln und bestimme alle vier Kennzahlen zuerst von Hand. Vergleiche dann mit der Kontrolle.</p>
-<details><summary>Lösung</summary><div class="sol"><p>Vorgehen: sortieren, Summe durch 8 (Mittelwert), Mittel der 4. und 5. Zahl (Median, da gerade Anzahl), häufigsten Wert suchen (Modus), größte minus kleinste Zahl (Spannweite). Gibt es keinen Wert, der öfter vorkommt als die anderen, hat die Reihe keinen eindeutigen Modus.</p></div></details></div>
+<details><summary>Lösung</summary><div class="sol"><p>Vorgehen: sortieren, Summe durch 8 (arithmetisches Mittel), Mittel der 4. und 5. Zahl (Median, da gerade Anzahl), häufigsten Wert suchen (Modus), größte minus kleinste Zahl (Spannweite). Gibt es keinen Wert, der öfter vorkommt als die anderen, hat die Reihe keinen eindeutigen Modus.</p></div></details></div>
 </section>
 
 <section id="s5">
@@ -219,7 +219,6 @@ footer{text-align:center;color:var(--mut);padding:2rem 1rem;font-size:.85rem}
 <section id="hd">
 <h2>Handout: Die Grundlagen auf einen Blick</h2>
 <div class="row"><a class="dl" href="handout.pdf" download>Handout als PDF herunterladen (1 Seite)</a><button type="button" class="alt" id="hp">Diese Ansicht drucken</button></div>
-<p style="color:var(--mut);margin:.2rem 0">Die Datei <b>handout.pdf</b> muss im selben Ordner wie die index.html liegen, damit der Download funktioniert.</p>
 <div class="hgrid">
 
 <div class="box" style="--c:#d62839"><h3>1. Zufallsversuch und Begriffe</h3>
@@ -239,14 +238,14 @@ footer{text-align:center;color:var(--mut);padding:2rem 1rem;font-size:.85rem}
 <tr><td>A ∩ B</td><td>Schnittmenge: A und B</td><td>{4, 6}</td></tr>
 <tr><td>A ∪ B</td><td>Vereinigungsmenge: A oder B (auch beides)</td><td>{2, 4, 5, 6}</td></tr>
 <tr><td>A \ B</td><td>Differenzmenge: A ohne B</td><td>{2}</td></tr>
-<tr><td>Ē</td><td>Gegenereignis (Komplement): nicht E</td><td>Ā = {1, 3, 5}</td></tr></table>
+<tr><td>Ā</td><td>Gegenereignis (Komplement): nicht A</td><td>Ā = {1, 3, 5}</td></tr></table>
 <p><b>Unvereinbar (disjunkt):</b> A ∩ B = { }, z. B. „gerade“ und „ungerade“.</p>
 <p><b>Additionssatz:</b><br><span class="f">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</span><br>Ergebnisse in A und B würden sonst doppelt gezählt. Bei unvereinbaren Ereignissen entfällt der letzte Teil.</p><p><b>Beispiel 1:</b> A = Primzahl {2, 3, 5}, B = ungerade {1, 3, 5}, A ∩ B = {3, 5}: P(A ∪ B) = 3/6 + 3/6 − 2/6 = 2/3.</p><p><b>Beispiel 2:</b> A = {1, 2}, B = {5, 6} (unvereinbar): P(A ∪ B) = 2/6 + 2/6 = 2/3.</p></div>
 
 <div class="box" style="--c:#1b6ca8"><h3>4. Datenreihen</h3>
 <p>Beispiel (Fehler in 6 Tests): 6, 3, 9, 5, 12, 5. Sortiert: 3, 5, 5, 6, 9, 12.</p>
-<ul><li><b>Mittelwert:</b> alle addieren, durch die Anzahl teilen. 40 : 6 ≈ 6,67</li><li><b>Median:</b> mittlerer Wert der sortierten Reihe. Bei gerader Anzahl das Mittel der beiden mittleren: (5 + 6) : 2 = 5,5</li><li><b>Modus:</b> häufigster Wert. Hier 5</li><li><b>Spannweite:</b> größter minus kleinster Wert. 12 − 3 = 9</li></ul>
-<p>Der Median ist unempfindlicher gegen <b>Ausreißer</b> als der Mittelwert: Wird die 12 zu 100, steigt das Mittel stark, der Median bleibt 5,5.</p><p><b>Beispiel 2:</b> 7, 4, 9, 4, 10, 6, 4, 8. Mittel 6,5, Median 6,5, Modus 4, Spannweite 6.</p></div>
+<ul><li><b>Arithmetisches Mittel:</b> alle addieren, durch die Anzahl teilen. 40 : 6 ≈ 6,67</li><li><b>Median:</b> mittlerer Wert der sortierten Reihe. Bei gerader Anzahl das Mittel der beiden mittleren: (5 + 6) : 2 = 5,5</li><li><b>Modus:</b> häufigster Wert. Hier 5</li><li><b>Spannweite:</b> größter minus kleinster Wert. 12 − 3 = 9</li></ul>
+<p>Der Median ist unempfindlicher gegen <b>Ausreißer</b> als das arithmetische Mittel: Wird die 12 zu 100, steigt das arithmetische Mittel stark, der Median bleibt 5,5.</p><p><b>Beispiel 2:</b> 7, 4, 9, 4, 10, 6, 4, 8. Arithmetisches Mittel 6,5, Median 6,5, Modus 4, Spannweite 6.</p></div>
 
 <div class="box" style="--c:#7b3fb0"><h3>5. Laplace-Wahrscheinlichkeit</h3>
 <p><b>Laplace-Experiment:</b> alle Ergebnisse sind gleich wahrscheinlich (fairer Würfel, faire Münze, Zug aus gut gemischter Urne). Einstufig heißt: nur ein Schritt.</p>
@@ -342,7 +341,7 @@ function stat(){
  const v=parse();if(!v.length){$("ds").innerHTML="";return}
  const s=[...v].sort((a,b)=>a-b),m=s.length,sum=s.reduce((a,b)=>a+b,0),med=m%2?s[(m-1)/2]:(s[m/2-1]+s[m/2])/2;
  const cnt={};s.forEach(x=>cnt[x]=(cnt[x]||0)+1);const mx=Math.max(...Object.values(cnt)),mod=Object.keys(cnt).filter(k=>cnt[k]===mx);
- $("ds").innerHTML=`<div style="flex-basis:100%"><small>sortiert</small>${s.map(x=>de(x)).join(", ")}</div><div><small>Mittelwert</small><b>${de(sum/m)}</b></div><div><small>Median</small><b>${de(med)}</b></div><div><small>Modus</small><b>${mx===1?"keiner":mod.map(x=>de(+x)).join(", ")}</b></div><div><small>Spannweite</small><b>${de(s[m-1]-s[0])}</b></div>`;
+ $("ds").innerHTML=`<div style="flex-basis:100%"><small>sortiert</small>${s.map(x=>de(x)).join(", ")}</div><div><small>Arithm. Mittel</small><b>${de(sum/m)}</b></div><div><small>Median</small><b>${de(med)}</b></div><div><small>Modus</small><b>${mx===1?"keiner":mod.map(x=>de(+x)).join(", ")}</b></div><div><small>Spannweite</small><b>${de(s[m-1]-s[0])}</b></div>`;
 }
 $("dt").oninput=stat;
 $("d8").onclick=()=>{const bt=$("d8");bt.disabled=true;let c=0;const iv=setInterval(()=>{$("dt").value=Array.from({length:8},()=>rnd(6)+1).join(" ");stat();if(++c>=(RM?1:9)){clearInterval(iv);bt.disabled=false}},T(80))};
